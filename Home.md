@@ -43,5 +43,5 @@ XLM-R was pre-trained on Wikipedia and Common Crawl data of 100 different langua
 * What is attention: Visualizing A Neural Machine Translation Model (Mechanics of Seq2seq Models With Attention) at (https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/)
 * READ THIS BLOG ---> BERT Fine-Tuning Tutorial with PyTorch (https://mccormickml.com/2019/07/22/BERT-fine-tuning/)
 * Arabic GPT2 model (small): Text Generation + Arabic Text Classification (https://colab.research.google.com/drive/1mRl7c-5v-Klx27EEAEOAbrfkustL4g7a#scrollTo=HJD1A-b4Ka7X)
-* Thai at https://github.com/facebookresearch/XLM
+* How to pre-train English-Thai for Cross-Lingual XLM-R at https://github.com/facebookresearch/XLM
 
