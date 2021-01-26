@@ -1,6 +1,11 @@
 Procedure:
 1. Go to https://github.com/facebookresearch/XLM
-2. Code -> Download Zip
+2. Code -> Download Zip -> Unzip the downloaded file into a local directory
+3. Open Anaconda-Navigator in Macbook pro -> Under Jupyter Notebook, click Launch
+4. In Jupyter Notebook, browse to the unzipped folder, /path/to/XLM-master
+5. In Jupyter Notebook, create a new Jupyter Notebook: New -> Python3
+6. Name the file, "XLM-R for English-Thai Language Model"
+7. Download 
 
 
 References:
