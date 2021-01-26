@@ -4,6 +4,31 @@ Instead of treating each language independently, a multilingual model is pre-tra
 
 XLM-R was pre-trained on Wikipedia and Common Crawl data of 100 different languages.
 
+**Using XLM-R for text classification**
+* Install transformers
+
+`!pip install transformers --quiet`
+
+* Install sentencepiece
+
+`!pip install sentencepiece --quiet`
+
+* Import libraries
+
+`from transformers import XLMRobertaTokenizer`
+
+`from transformers import XLMRobertaForSequenceClassification`
+
+* Load the tokenizer from the HuggingFace.io
+
+`xlmr_tokenizer = XLMRobertaTokenizer.from_pretrained("xlm-roberta-base")`
+
+* Load the model
+
+`xlmr_model = XLMRobertaForSequenceClassification.from_pretrained("xlm-roberta-base", num_labels=3)`
+
+* Fine-tune the pre-trained model with a domain dataset.
+
 
 ### References:
 * How to Apply BERT to Arabic and Other Languages: Multilingual (XLM-Roberta) versus Monolingual (Arabic BERT) approaches, and how Machine Translation can help (https://towardsdatascience.com/how-to-apply-bert-to-arabic-and-other-languages-5c3410ddd787)
