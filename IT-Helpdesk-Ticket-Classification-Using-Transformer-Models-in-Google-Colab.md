@@ -2,7 +2,7 @@
 
 1. Create Colab notebook
 
-
+[Simple Transformer: Usage Example for Thai Text Classification](https://github.com/tsupphachai/it-helpdesk-ticket-classification-using-lm/blob/main/How_to_use_Huggingface_Transformer_Library_for_Thai_Text.html)
 ***
 
 
