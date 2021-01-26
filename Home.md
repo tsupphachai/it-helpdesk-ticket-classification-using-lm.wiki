@@ -41,4 +41,5 @@ XLM-R was pre-trained on Wikipedia and Common Crawl data of 100 different langua
 * BERT text classification at https://mccormickml.com/2019/09/19/XLNet-fine-tuning/
 * The Illustrated Transformer at http://jalammar.github.io/illustrated-transformer/
 * What is attention: Visualizing A Neural Machine Translation Model (Mechanics of Seq2seq Models With Attention) at (https://jalammar.github.io/visualizing-neural-machine-translation-mechanics-of-seq2seq-models-with-attention/)
+* BERT Fine-Tuning Tutorial with PyTorch (https://mccormickml.com/2019/07/22/BERT-fine-tuning/)
 
