@@ -33,4 +33,11 @@ XLM-R was pre-trained on Wikipedia and Common Crawl data of 100 different langua
 ### References:
 * How to Apply BERT to Arabic and Other Languages: Multilingual (XLM-Roberta) versus Monolingual (Arabic BERT) approaches, and how Machine Translation can help (https://towardsdatascience.com/how-to-apply-bert-to-arabic-and-other-languages-5c3410ddd787)
 * XLM-R: State-of-the-art cross-lingual understanding through self-supervision (https://ai.facebook.com/blog/-xlm-r-state-of-the-art-cross-lingual-understanding-through-self-supervision/)
+* Examples -- transformers 4.2.0 (https://huggingface.co/transformers/examples.html)
+* HuggingFace's transformers (https://github.com/huggingface/transformers)
+* Fine-tuning XLNet language model to get better results on text classification (https://medium.com/analytics-vidhya/fine-tuning-xlnet-language-model-to-get-better-results-on-text-classification-8dfb96eb49ab)
+* Read this at https://huggingface.co/transformers/notebooks.html
+* XLNet Fine-Tuning Tutorial with PyTorch (https://mccormickml.com/2019/09/19/XLNet-fine-tuning/)
+* BERT text classification at https://mccormickml.com/2019/09/19/XLNet-fine-tuning/
+* The Illustrated Transformer at http://jalammar.github.io/illustrated-transformer/
 
