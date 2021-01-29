@@ -3,10 +3,24 @@
 **1. Create a new jupyter notebook in Google Colab**
 * File -> New notebook
 
-**2. Change the Runtime type in Google Colab notebook to GPU**
+**2. Connect to Google Drive**
+
+`from google.colab import drive`
+
+`drive.mount('/content/gdrive')`
+
+**3. Change directory where the the dataset is located.**
+
+`import os`
+
+`os.chdir('/content/gdrive/My Drive/Colab Notebooks/fastaiV1/Thai-Wiki-Language-Model-Using-FastaiV1')`
+
+`os.getcwd()`
+
+**4. Change the Runtime type in Google Colab notebook to GPU**
 * Runtime -> Change runtime type -> Hardware accelerator: GPU -> Save
 
-**3. Check the efficiency of GPU**
+**5. Check the efficiency of GPU**
 * Enter the following command in a code cell (https://www.bualabs.com/archives/489/nvidia-smi-gpu-monitoring-tools-gpu-utilization-memory-usage-nvidia-hardware-ep-1/)
 
 `!nvidia-smi`
@@ -14,7 +28,7 @@
 * NVIDIA-SMI stands for Nvidia System Management Interface.
 * From the output, look at the 2nd and 3rd rows for **Name** column name to see type of the GPU allocated by Google Colab such as **Tesla T4**.
 
-**4. Check if Torch is available.**
+**6. Check if Torch is available.**
 
 `import torch`
 
@@ -22,19 +36,19 @@
 
 * The output should be **True**.
 
-**5. Install Transformers**
+**7. Install Transformers**
 
 `!pip -q install transformers`
 
-**6. Download datasets**
+**8. Download datasets**
 
 `!pip -q install datasets`
 
-**7. Install Simple Transformers (-q = -quiet)**
+**8. Install Simple Transformers (-q = -quiet)**
 
 `!pip -q install simpletransformers`
 
-**8. Install PythaiNLP**
+**10. Install PythaiNLP**
 
 `!pip -q install pythainlp`
 
@@ -44,8 +58,6 @@
 * Values in the "labels" column must be integer.
 
 **1. Import Python basic packages**
-
-`import os`
 
 `import numpy as np`
 
@@ -57,7 +69,15 @@
 
 **2. Read the data file into a panda dataframe**
 
-`df = pd.read_excel('ticket-dataset.xlsx')`
+`df = pd.read_csv('it-ticket-pre-processed-19Dec2020.csv')`
+
+`df.head()`
+
+**3. Select only Processed_Title and Target columns**
+
+`mydf = df.loc[:, ['Processed-Title', 'Target']].copy()`
+
+`mydf.shape`
 
 **3. Divide the dataframe into train_df and test_df**
 
