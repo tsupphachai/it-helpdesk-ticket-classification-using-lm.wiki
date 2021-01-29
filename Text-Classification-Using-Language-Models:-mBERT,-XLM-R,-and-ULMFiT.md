@@ -109,7 +109,9 @@
 
 `from sklearn.model_selection import train_test_split`
 
-`train_df, test_df = train_test_split(df, test_size=0.15, random_state=2021)`
+`train_df, test_df = train_test_split(mydf, stratify = mydf['Target'], test_size = 0.25, random_state = 2021)`
+
+`train_df.shape, test_df.shape`
 
 **4. Divide the train_df set into train and val**
 
