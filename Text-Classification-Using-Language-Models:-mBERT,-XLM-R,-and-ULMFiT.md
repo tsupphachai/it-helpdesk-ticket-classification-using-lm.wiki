@@ -117,4 +117,8 @@
 
 `train, val = train_test_split(train_df, test_size=0.15, random_state=2021)`
 
+### References:
+* NVIDIA-SMI (Nvidia System Management Interface) at https://www.bualabs.com/archives/489/nvidia-smi-gpu-monitoring-tools-gpu-utilization-memory-usage-nvidia-hardware-ep-1/
+* Learning rate at https://www.bualabs.com/archives/618/learning-rate-deep-learning-how-to-hyperparameter-tuning-ep-1/
+
 
