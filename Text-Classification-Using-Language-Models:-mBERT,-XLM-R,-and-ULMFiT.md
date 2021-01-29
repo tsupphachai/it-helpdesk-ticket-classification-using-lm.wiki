@@ -79,6 +79,30 @@
 
 `mydf.shape`
 
+**4. Change the class labels distribution**
+
+`mydf['Target'].value_counts(dropna=False)`
+
+**5. Map textual class labels to numbers**
+
+`scale_mapper = {'Identity':0, 'Computers':1, 'Applications':2, 'Office 365':3, 'Printer/MFD':4, 'Network':5, 'OutOfScope':6}`
+
+`mydf['Target'] = mydf['Target'].replace(scale_mapper)`
+
+`mydf['Target'].value_counts(dropna=False)`
+
+**6. Eliminate rows that contain 'NaN'**
+
+`mydf = mydf[mydf['Custom_Title'].notna()]`
+
+`mydf.shape`
+
+**7. Eliminate rows where the number of words is less than two.**
+
+`mydf = mydf[mydf['Custom_Title'].str.split('\s+').map(len) >= 2]`
+
+`mydf.shape`
+
 **3. Divide the dataframe into train_df and test_df**
 
 `import pandas as pd`
