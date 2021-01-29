@@ -103,6 +103,12 @@
 
 `mydf.shape`
 
+**8. Rename Custom_Title and Target columns to text and labels, respectively.**
+
+`mydf.columns = ['text', 'labels']`
+
+`mydf.columns`
+
 **3. Divide the dataframe into train_df and test_df**
 
 `import pandas as pd`
