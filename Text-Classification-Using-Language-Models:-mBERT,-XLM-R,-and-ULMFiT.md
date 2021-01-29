@@ -11,14 +11,15 @@
 * NVIDIA-SMI stands for Nvidia System Management Interface.
 * From the output, look at the 2nd and 3rd rows for **Name** column name to see type of the GPU allocated by Google Colab such as **Tesla T4**.
 
-4. Check if torch is available.
+4. Check if **Torch** is available.
 
 `import torch`
+
 `torch.cuda.is_available()`
 
 * The output should be **True**.
 
-5. Install transformers
+5. Install **Transformers**
 
 `!pip -q install transformers`
 
@@ -26,3 +27,10 @@
 
 `!pip -q install datasets`
 
+7. Install **Simple Transformers** (-q = -quiet)
+
+`!pip -q install simpletransformers`
+
+8. Install **PythaiNLP**
+
+`!pip -q install pythainlp`
