@@ -3,7 +3,13 @@ This project is a comparative study on Thai-English IT helpdesk ticket classific
 * [XLM-R in Simple Transformers](XLM-R-in-Simple-Transformers)
 * [ULMFiT with FastAi version 2](ULMFiT-with-FastAI-version-2)
 
-The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TFIDF) is used as a baseline performance. To be able to understand the project, see Technical Background page.
+The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TFIDF) is used as a baseline performance. 
+
+## Technical Background
+* Transformers in NLP
+* Simple Transformers
+* HuggingFace
+* FastAI
 
 
 ## Dataset
