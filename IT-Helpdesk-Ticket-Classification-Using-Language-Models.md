@@ -1,3 +1,14 @@
+This project is a comparative study on Thai-English IT helpdesk ticket classification using language models
+* mBERT in Simple Transformers
+* XLM-R in Simple Transformers
+* ULMFiT with FastAi version 2
+
+The baseline performance is from a bags-of-words model with TF*IDF.
+
+
+
+
+
 ### Environmental Setup
 
 1. Create Colab notebook
