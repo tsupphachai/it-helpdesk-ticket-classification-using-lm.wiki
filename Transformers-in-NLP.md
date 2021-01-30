@@ -7,7 +7,7 @@ A popular choice of this type of model is **Long-Short-Term-Memory (LSTM)**-base
 
 **Attention** mechanism is ...
 
-**Transformer** is a neural network architecture introduced by Vaswani et al. in "**_Attention Is All You Need_**" paper. Transforme architecture is similar to Sequence-to-Sequence architecture such that it consists of two main parts: Encoder and Decoder. The difference is that Transformer does not imply any Recurrent Network (GPU, LSTM, etc.). Instead, it utilizes attention mechanism.
+**Transformer** is a neural network architecture introduced by Vaswani et al. in "**_Attention Is All You Need_**" paper. Transformer architecture is similar to Sequence-to-Sequence architecture such that it consists of two main parts: Encoder and Decoder. The difference is that Transformer does not imply any Recurrent Neural Network. That is, it does not require a sequence of elements be processed in order. Therefore, transformer allows parallism. Transformer utilizes **attention** mechanism.
 
 Transformer architecture is behind many recent NLP development including **Google's BERT**.
 
