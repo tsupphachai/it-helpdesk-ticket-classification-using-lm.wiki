@@ -14,3 +14,12 @@ The dataset is retrieved from IT helpdesk software application in a private comp
 
 
 ## Data pre-processing
+
+
+
+## Technical Backgrounds
+
+### Transformers
+
+
+### Simple Transformers
