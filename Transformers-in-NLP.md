@@ -9,6 +9,11 @@ A popular choice of this type of model is **Long-Short-Term-Memory (LSTM)**-base
 
 **Transformer** is a neural network architecture introduced by Vaswani et al. in "**_Attention Is All You Need_**" paper. Transforme architecture is similar to Sequence-to-Sequence architecture such that it consists of two main parts: Encoder and Decoder. The difference is that Transformer does not imply any Recurrent Network (GPU, LSTM, etc.). Instead, it utilizes attention mechanism.
 
+Transformer architecture is behind many recent NLP development including **Google's BERT**.
+
+**An evolution of NLP language model**
+* Sequence-to-sequence model -> Recurrent Neural Network (RNN) -based sequence-to-sequence model -> Sequence-to-sequence model with attention mechanism -> BERT
+
 ## References
 ### Research articles:
 * Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin,"_**Attention Is All You Need**_," https://arxiv.org/abs/1706.03762.
