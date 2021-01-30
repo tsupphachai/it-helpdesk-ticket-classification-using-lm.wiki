@@ -7,7 +7,7 @@ The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TF
 
 ## Technical Background
 * [Transformers in NLP](Transformers-in-NLP)
-* Simple Transformers
+* [Simple Transformers](Simple-Transformers)
 * HuggingFace
 * FastAI
 
