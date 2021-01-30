@@ -6,7 +6,7 @@ This project is a comparative study on Thai-English IT helpdesk ticket classific
 The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TFIDF) is used as a baseline performance. 
 
 ## Technical Background
-* Transformers in NLP
+* [Transformers in NLP](Transformers-in-NLP)
 * Simple Transformers
 * HuggingFace
 * FastAI
