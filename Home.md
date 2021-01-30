@@ -19,6 +19,8 @@ The dataset is retrieved from IT helpdesk software application in a private comp
 
 ## Technical Backgrounds
 
+### Thai Language vs. English Language
+
 ### Transformers
 
 
