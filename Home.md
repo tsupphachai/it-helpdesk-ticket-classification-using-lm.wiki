@@ -8,7 +8,7 @@ The baseline performance is from a [bags-of-words model with TF*IDF](Bags-of-wor
 
 ## Dataset
 
-
+The dataset is retrieved from IT helpdesk software application in a private company.
 
 
 
