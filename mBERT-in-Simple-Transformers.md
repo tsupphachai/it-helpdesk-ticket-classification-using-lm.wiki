@@ -1,6 +1,6 @@
 ## mBERT
 
-**BERT** is a language model based on transformers introduced by Google.
+**BERT** is a language representation model from Google AI. It uses a multi-layer bidirectional Transformer encoder.
 
 **mBERT** is a multi-lingual version of Bidirectional Encoder Representations from Transformers (BERT). 
 
