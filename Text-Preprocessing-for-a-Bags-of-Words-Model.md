@@ -1,3 +1,5 @@
+## Environmental setup
+
 * Mount Google Drive
 
 `from google.colab import drive`
@@ -22,7 +24,7 @@
 
 `%matplotlib inline`
 
-* Install PythaiNLP
+* Install PythaiNLP -- as of 31 Jan 2021, the current version installed in Google Colab is 2.2.6.
 
 `!pip install pythainlp[full]`
 
@@ -31,3 +33,15 @@
 `import pythainlp`
 
 `print(pythainlp.__version__)`
+
+## Data exploration
+
+* Read the input excel file into a panda dataframe.
+
+`df = pd.read_excel('dataset/helpdesk-tickets/All-Ticket_Created_2020-10-29_17_42_TimeZone_Asia_Bangkok.xlsx', sheet_name='Sheet1', skiprows=0);`
+
+* Show the dimension of the data -- It should be (11820, 72)
+
+`df.shape`
+
+
