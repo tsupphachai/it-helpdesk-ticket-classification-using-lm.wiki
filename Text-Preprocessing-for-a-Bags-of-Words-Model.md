@@ -96,11 +96,42 @@
 
 `mydf['Queue'].value_counts(dropna=False)`
 
-### Investigate values in Service Category and define categorical labels for text classification.
+### Investigate values in Service Category
 
 * Show category values in Service Category column
 
 `mydf['Service Category'].value_count(dropna=False)[0:20]`
+
+* Split values in Service Category column using ' - ' character, resulted in two additional colummns
+
+`mysplit_df = mydf['Service Category'].str.split(' - ', n=1, expand=True)`
+
+* Rename two new columns
+
+`mysplit_df.columns = ['MainCategory', 'SubCategory']`
+
+* Concatenate two new columns with the original mydf dataframe
+
+`mydf = pd.concat([mydf, mysplit_df], axis=1)`
+
+* Check the result of concatenation.
+
+`mydf.head()`
+
+* Display frequency counts for the value in **MainCategory** column
+
+`mydf['MainCategory'].value_counts(dropna=False)`
+
+* Display frequency counts for the value in **SubCategory** column
+
+`mydf['SubCategory'].value_counts(dropna=False)`
+
+* **Notes:** 
+* * There are 14 different values in MainCategory columns such as Identity, ,Computers, Applications, Office 365, Printer/MFD, Network, Others, FSI, Mobile, Ops Win, Data, Ops NW, SM, and Ops Linux. The most frequent value is Identity, and the least frequent value is Ops Linux.
+* * There are 66 different values in SubCategory column. The most frequent value is Account Locked, and the least frequent value is OneNote.
+* * Since there are too many values in SubCategory column, values in MainCategory column are used as categorical labels.
+
+### Define categorical labels for text classification -- Seven categorical labels are defined.
 
 ## Text processing
 
