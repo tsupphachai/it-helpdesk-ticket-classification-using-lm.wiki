@@ -55,7 +55,7 @@
 
 ## Data preparation
 
-* import basic packages
+* Import basic packages
 
 `import numpy as np`
 
@@ -71,8 +71,78 @@
 
 `df.head()`
 
+* Select only 'Processed_Title' and 'Target' columns
 
+`mydf = df[df['Processed_Title', 'Target']].copy()`
 
+* Rename the dataset columns to 'text' and 'labels' to follow BERT format
+
+`mydf.rename(columns={'Processed_Title':'text', 'Target':'labels'}, inplace=True)`
+
+* Find number of labels
+
+`num_labels = len(np.unique(np.array(train_tv_df['labels'])))`
+
+`print(num_labels)`
+
+* Divide the dataset into train_df and test_df
+
+`from sklearn.model_selection import train_test_split`
+
+`train_df, test_df = train_test_split(mydf, test_size=0.35, random_state=2021)`
+
+* Divide the train_df set into train and validation
+
+`train, val = train_test_split(train_df, test_size=0.15, random_state=2021)`
+
+## Fine-tune the pre-trained Thai language model with a custom dataset (ticket dataset)
+
+* Set a pre-trained Thai language model
+
+`pretrained-model = "monsoon-nlp/bert-base-thai" #@param['monsoon-nlp/bert-base-thai', 'bert-base-multilingual-uncased', 'Geotrend/bert-base-th-cased']`
+
+* Import classification package from simpletransformers
+
+`from simpletransformers.classification import ClassificationModel, ClassificationArgs`
+
+`import sklearn`
+
+* Set model arguments
+
+```
+model_args={
+    "reprocess_input_data":True,
+    "train_batch_size":32,
+    "use_early_stopping":True,
+    "early_stopping_delta":0.01,
+    "early_stopping_metric":"mcc",
+    "early_stopping_metric_minimize":False,
+    "early_stopping_patience":5,
+    "evaluate_during_training_steps":500,
+    "fp16":False,
+    "overwrite_output_dir":True,
+    "use_cached_eval_features":False,
+    "max_seq_length":256,
+    "no_cache":True,
+    "num_train_epochs":3,
+    "custom_parameter_groups":[{
+        "params":["classifier.weight", "bert.encoder.layer.10.output.dense.weight"],
+        "lr":1e-2
+    }]
+}
+```
+
+* Define a classification model
+
+```
+model = ClassificationModel(
+    "bert",
+    pretrained-model,
+    use_cuda=torch.cuda.is_available(),
+    args=model_args,
+    num_labels=num_labels
+)
+```
 
 
 
