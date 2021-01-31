@@ -11,5 +11,3 @@
 
 ### Blogs:
 * MultilingualToxicComment(mBERT,XLM-R,transformers) at https://www.kaggle.com/falsedmitry/multilingualtoxiccomment-mbert-xlm-r-transformers)
-* [XLM-R in Simple Transformers](XLM-R-in-Simple-Transformers)
-* [ULMFiT with FastAi version 2](ULMFiT-with-FastAI-version-2)
