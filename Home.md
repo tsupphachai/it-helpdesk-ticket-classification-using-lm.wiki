@@ -1,7 +1,5 @@
 This project is a comparative study on Thai-English IT helpdesk ticket classification using language models
-* [mBERT in Simple Transformers](mBERT-in-Simple-Transformers)
-* [XLM-R in Simple Transformers](XLM-R-in-Simple-Transformers)
-* [ULMFiT with FastAi version 2](ULMFiT-with-FastAI-version-2)
+* [Ticket Classification Using mBERT in Simple Transformers](Ticket-Classification-Using-mBERT)
 
 The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TFIDF) is used as a baseline performance. 
 
