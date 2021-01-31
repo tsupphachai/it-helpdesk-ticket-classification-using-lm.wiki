@@ -94,7 +94,7 @@
 
 * Show the value count -- the remaining number of rows is 11,567.
 
-`mydf['Queue'].value_counts(dropna=False)`
+`mydf['Queue'].value_counts(dropna=False)` 
 
 ### Investigate values in Service Category
 
@@ -165,7 +165,47 @@
 
 ## Text processing
 
-do something.
+### Import and download necessary packages
+
+* Import nltk packages
+
+`import re`
+
+`import nltk`
+
+`from nltk import word_tokenize`
+
+`from nltk.corpus import words`
+
+`from nltk.corpus import stopwords`
+
+`from nltk.stem import PorterStemmer`
+
+`from nltk.stem import WordNetLemmatizer`
+
+`from datetime import datetime as dt`
+
+* Download some word datasets
+
+`nltk.download('popular')`
+
+`nltk.download('punkt')`
+
+`nltk.download('words')`
+
+`nltk.download('stopwords')#For English stopwords`
+
+* Import PythaiNLP packages
+
+`import pythainlp`
+
+`from pythainlp import word_tokenize`
+
+`from pythainlp.corpus.common import thai_stopwords #For Thai stopwords`
+
+`from pythainlp.corpus import wordnet`
+
+### Create a list of custom names: computer names and employee names.
 
 
 
