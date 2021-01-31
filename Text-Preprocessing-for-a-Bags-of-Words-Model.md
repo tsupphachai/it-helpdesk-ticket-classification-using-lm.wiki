@@ -328,11 +328,35 @@ len(flatten_list)
 
 `mydf[mydf['Custom_Title'].str.contains(re.compile(regex))==True].head()`
 
-## Save the pre-processed text at this stage into a file (Stage-01: Pre-processing without removing Thai and English stopwords)
+### Save the pre-processed text at this stage into a file (Stage-01: Pre-processing without removing Thai and English stopwords)
 
-mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)
+`mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)`
 
+## Construct all stopwords from Thai stopwords and English stopwords
 
+* Construct Thai and English stopwords
+
+`th_stop = set(thai_stopwords()) # From pythainlp`
+
+`en_stop = set(stopwords.words('english') # From nltk`
+
+* Show sizes of th_stop and en_stop -- 179 for English stopwords and 1030 for Thai stopwords
+
+`len(th_stop)`
+
+`len(en_stop)`
+
+* Combine th_stop and en_stop together -- the combined number of stopwords is 1209.
+
+`all_stop = th_stop.union(en_stop)`
+
+`len(all_stop)`
+
+* Show the first 10 words in all_stop
+
+`list(all_stop)[:10]`
+
+## Define preprocess_text functions
 
 
 
