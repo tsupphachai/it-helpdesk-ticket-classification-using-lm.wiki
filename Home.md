@@ -14,7 +14,7 @@ The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TF
 
 ## Dataset
 
-The dataset is retrieved from IT helpdesk software application in a private company. Four different favors of [text pre-processing tasks](Text-Preprocessing-for-a-Bags-of-Words-Model-and-Language-Models) are performed: 
+The dataset is retrieved from IT helpdesk software application in a private company. Four different favors of [ticket text pre-processing tasks](Ticket-Text-Preprocessing) are performed: 
 * Text pre-processing + custom name removal + non-Thai and non-English character removal. 
 * Text pre-processing + custom name removal + non-Thai and non-English character removal + stopword removal
 * Text pre-processing + custom name removal + non-Thai and non-English character removal + stopword removal + stemming
