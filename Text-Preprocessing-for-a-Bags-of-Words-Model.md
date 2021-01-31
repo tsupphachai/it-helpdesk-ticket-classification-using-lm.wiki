@@ -134,6 +134,35 @@
 
 ### Define categorical labels for text classification -- Seven categorical labels are defined.
 
+* Combine 'Others', 'Data', 'Ops Win', 'Ops NW', 'Ops Linux', 'SM', and np.NaN (if existed) in MainCategory into a single category and name it 'OutOfScope'. Put existing categories and the newly-defined category into a new 'Target' column.
+
+`mydf['Target'] = mydf['MainCategory'].replace(to_replace=['Others', 'FSI', 'Mobile', 'Ops Win', 'Data', 'Ops NW', 'SM', 'Ops Linux', np.NaN], value='OutOfScope')`
+
+* Show frequency counts of each category after the combination
+
+`mydf['Target'].value_counts(dropna=False)`
+
+* **Notes:** the result of frequency counts is shown below.
+   * Identity 3133
+   * Computers 2471
+   * Applications 2230
+   * Office 365 1963
+   * Printer/MFD 807
+   * Network 489
+   * OutOfScope 474
+
+* Display the first 5 rows again
+
+`mydf.head()`
+
+* Drop unused columns, 'Service Category', 'MainCategory', 'SubCategory', 'Queue', and 'Agent/Owner', from the dataframe
+
+`mydf.drop(['Service Category', 'MainCategory', 'SubCategory', 'Queue', 'Agent/Owner'], axis=1, inplace=True)`
+
+* Display the first 5 rows again -- There should be two remaining columns which are '**Title**' and '**Target**' column.
+
+`mydf.head()`
+
 ## Text processing
 
 do something.
