@@ -44,4 +44,12 @@
 
 `df.shape`
 
+* Show the first two rows of the dataset
+
+`df.head(2)`
+
+* Show a list of all columns in the dataset
+
+`df.columns`
+
 
