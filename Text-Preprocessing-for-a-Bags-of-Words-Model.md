@@ -127,9 +127,10 @@
 `mydf['SubCategory'].value_counts(dropna=False)`
 
 * **Notes:** 
-* * There are 14 different values in MainCategory columns such as Identity, ,Computers, Applications, Office 365, Printer/MFD, Network, Others, FSI, Mobile, Ops Win, Data, Ops NW, SM, and Ops Linux. The most frequent value is Identity, and the least frequent value is Ops Linux.
-* * There are 66 different values in SubCategory column. The most frequent value is Account Locked, and the least frequent value is OneNote.
-* * Since there are too many values in SubCategory column, values in MainCategory column are used as categorical labels.
+  * Each value in SubCategory columns is under one of values in MainCategory column. For example, Account Locked in SubCategory column is a type of Identity in MainCategory column.
+  * There are 14 different values in MainCategory columns such as Identity, Computers, Applications, Office 365, Printer/MFD, Network, Others, FSI, Mobile, Ops Win, Data, Ops NW, SM, and Ops Linux. The most frequent value is Identity, and the least frequent value is Ops Linux.
+  * There are 66 different values in SubCategory column. The most frequent value is Account Locked, and the least frequent value is OneNote.
+  * Since there are too many values in SubCategory column, values in MainCategory column are used as categorical labels.
 
 ### Define categorical labels for text classification -- Seven categorical labels are defined.
 
