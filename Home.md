@@ -14,46 +14,13 @@ The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TF
 
 ## Dataset
 
-The dataset is retrieved from IT helpdesk software application in a private company.
+The dataset is retrieved from IT helpdesk software application in a private company. Pre-processing tasks are divided into two categories: (i) [text pre-processing for a bags-of-words model](Data-Pre-Processing-for-a-Bags-of-Words-Model) and (ii) text pre-processing for language models
 
 
 ## Data pre-processing
 
 ### Data pre-processing for a bags-of-words model
 
-* Mount Google Drive
-
-`from google.colab import drive`
-
-`drive.mount('/content/gdrive')`
-
-* Change the current working directory to where the dataset is stored in Google Drive
-
-`import os`
-
-`os.chdir('/content/gdrive/My Drive/Colab Notebooks/mylanguage-models/')`
-
-`os.getcwd()`
-
-* Import basic packages
-
-`import numpy as np`
-
-`import pandas as pd`
-
-`import matplotlib.pyplot as plt`
-
-`%matplotlib inline`
-
-* Install PythaiNLP
-
-`!pip install pythainlp[full]`
-
-* Check the version of PythaiNLP
-
-`import pythainlp`
-
-`print(pythainlp.__version__)`
 
 
 
