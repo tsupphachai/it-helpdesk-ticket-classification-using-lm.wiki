@@ -330,7 +330,7 @@ len(flatten_list)
 
 ## Save the pre-processed text at this stage into a file (Stage-01: Pre-processing without removing Thai and English stopwords)
 
-mydf.to_csv('it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)
 
 
 
