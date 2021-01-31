@@ -436,21 +436,24 @@ def preprocess_text_with_stemming_and_thai_synonym(raw_text):
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_without_stemming(x))
-mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal-31Jan2021.csv', 
+   index=False, sep=',', header=True)
 ```
 
 ## Perform text pre-processing with stemming words and save the result into a file
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming(x))
-mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming-31Jan2021.csv', 
+   index=False, sep=',', header=True)
 ```
 
 ## Perform text pre-processing with stemming words and Thai synonym and save the result into a file
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming_and_thai_synonym(x))
-mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming+thai-synonym-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming+thai-synonym-31Jan2021.csv', 
+   index=False, sep=',', header=True)
 ```
 
 
