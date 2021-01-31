@@ -52,4 +52,33 @@
 
 `df.columns`
 
+## Data preparation
+
+* Retain columns that are related to pre-processing tasks: Title, Agent/Owner, Queue, and Service Category.
+
+`mydf = df[['Title', 'Agent/Owner', 'Queue', 'Service Category']].copy()`
+
+`mydf.head()`
+
+* Check if there is any column contains null values -- there are 11 rows in Service Category column are null.
+
+`mydf.isnull().sum(axis=0)`
+
+* Show rows in **Service Category** column that are Null/NaN
+
+`mydf[mydf['Service Category'].isnull()==True]`
+
+* Drop rows that contain Null/NaN and reset index
+
+mydf.dropna()
+
+mydf.reset_index(drop=True)
+
+* Show the remaining dataset dimension -- It should be (11,809, 4).
+
+mydf.shape
+
+
+
+
 
