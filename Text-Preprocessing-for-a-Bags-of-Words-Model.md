@@ -1,4 +1,4 @@
-## Environmental setup
+# Environmental setup
 
 * Mount Google Drive
 
@@ -34,7 +34,7 @@
 
 `print(pythainlp.__version__)`
 
-## Data exploration and cleaning
+# Data exploration and cleaning
 
 * Read the input excel file into a panda dataframe.
 
@@ -163,7 +163,7 @@
 
 `mydf.head()`
 
-## Text processing
+# Text processing
 
 ### Import and download necessary packages
 
@@ -205,9 +205,9 @@
 
 `from pythainlp.corpus import wordnet`
 
-### Create a list of custom names: computer names and employee names.
+## Clean computer names and employee names
 
-### Computer names
+### Create a list of computer names.
 
 * Read a list of computer names from a file
 
@@ -231,7 +231,7 @@
 
 `len(custom_names)`
 
-### Employee names
+### Create a list of employee names.
 
 * Set filename path
 
@@ -277,6 +277,43 @@ len(flatten_list)
 * Check the remaining number of custom words -- It should be 8,372 words remaining.
 
 `len(custom_names)`
+
+### Directly replace computer names and employee names in **Title** column with an empty character and put them into a new column named **Custom_Title**.
+* **Notes**
+   * It is better to replace computer names and employee names directly at the title text rather than do it in the pre-processing function.
+   * The reason is that Thai tokenzier may split names incorrectly.
+
+* Remove computer names and employee names in text in Title column and put the replaced text in Custom_Title column
+
+`regex = re.compile('|'.join(map(re.escape, custom_names)))`
+
+`mydf['Custom_Title'] = [regex.sub('', title.lower()) for title in mydf['Title']]`
+
+* Check the result
+
+`mydf.loc[6051, ['Title', 'Custom_Title']]`
+
+`mydf[['Title', 'Custom_Title']].head()`
+
+## Clean URL
+
+* Create URL regex pattern
+
+`regex = re.compile(r'(https?://[A-Za-z0-9./]+|www[\d]?\.[^ ]+)')`
+
+* Check URL pattern by searching for rows in Custom_Title that contain URL
+
+`mydf[mydf['Custom_Title'].str.contains(re.compile(regex))==True].head()`
+
+* Replace URL in Custom_Title with an empty characters
+
+`mydf['Custom_Title'] = [regex.sub('', title.lower()) for title in mydf['Custom_Title']]`
+
+* Recheck the result by searching for rows in Custom_Title that contain URL -- It should be none.
+
+`mydf[mydf['Custom_Title'].str.contains(re.compile(regex))==True].head()`
+
+
 
 
 
