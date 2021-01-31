@@ -314,6 +314,26 @@ len(flatten_list)
 `mydf[mydf['Custom_Title'].str.contains(re.compile(regex))==True].head()`
 
 
+## Clean Non-Thai and Non-English characters
+
+* Create a regular expression pattern for non-Thai and non-English characters
+
+`regex = re.compile(r"[^\u0E00-\u0E7Fa-zA-Z' ]|^'|'$|''")`
+
+* Replace non-Thai and non-English characters in Custom_Title with an empty character
+
+`mydf['Custom_Title'] = [regex.sub('', title.lower()) for title in mydf['Custom_Title']]`
+
+* Check the result by finding if there is any row containing non-Thai or non-English character -- It should be none.
+
+`mydf[mydf['Custom_Title'].str.contains(re.compile(regex))==True].head()`
+
+## Save the pre-processed text at this stage into a file (Stage-01: Pre-processing without removing Thai and English stopwords)
+
+mydf.to_csv('it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)
+
+
+
 
 
 
