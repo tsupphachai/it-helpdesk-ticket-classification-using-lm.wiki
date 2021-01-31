@@ -52,13 +52,35 @@
 
 `df.columns`
 
-## Data preparation
+### Retain columns that are related to pre-processing tasks
 
-* Retain columns that are related to pre-processing tasks: Title, Agent/Owner, Queue, and Service Category.
+* Select the following four columns: Title, Agent/Owner, Queue, and Service Category.
 
 `mydf = df[['Title', 'Agent/Owner', 'Queue', 'Service Category']].copy()`
 
 `mydf.head()`
+
+* Count number of values in each column
+
+`mydf['Agent/Owner'].value_counts(dropna=False)`
+
+`mydf['Queue'].value_counts(dropna=False)`
+
+`mydf['Service Category'].value_counts(dropna=False)`
+
+### Retain rows that are related to service desk
+
+* Since 'Operation' in 'Queue' column is not related to service desk, these rows are not retained -- there are 11567 rows of pcs-service-desk and 242 rows of Operation tasks** 
+
+`mydf = mydf[mydf['Queue']=='pcs-service-desk']`
+
+* Show the value count -- the remaining number of rows is 11,567.
+
+`mydf['Queue'].value_counts(dropna=False)`
+
+## Data preparation and Cleansing
+
+
 
 * Check if there is any column contains null values -- there are 11 rows in Service Category column are null.
 
@@ -70,13 +92,14 @@
 
 * Drop rows that contain Null/NaN and reset index
 
-mydf.dropna()
+`mydf.dropna()`
 
-mydf.reset_index(drop=True)
+`mydf.reset_index(drop=True)`
 
 * Show the remaining dataset dimension -- It should be (11,809, 4).
 
-mydf.shape
+`mydf.shape`
+
 
 
 
