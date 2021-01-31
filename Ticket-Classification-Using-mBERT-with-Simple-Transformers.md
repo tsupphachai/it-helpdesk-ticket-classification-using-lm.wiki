@@ -4,10 +4,27 @@
 
 **mBERT** is a multi-lingual version of Bidirectional Encoder Representations from Transformers (BERT). 
 
+## Thai language models from HuggingFace
+
+* Thai language models are available from HuggingFace.
 
 # Colab Notebook
 
 ## Environmental Setup
+
+* Mount Google Drive
+
+`from google.colab import drive`
+
+`drive.mount('/content/gdrive')`
+
+* change directory to where the dataset is stored.
+
+`import os`
+
+`os.chdir('/content/gdrive/My Drive/Colab Notebooks/mylanguage-models/')`
+
+`os.getcwd()`
 
 * Change runtime type in Google Colab notebook to GPU
 
@@ -30,6 +47,33 @@
 * Install simple transformers
 
 `!pip -q install simpletransformers`
+
+* Install pythainlp
+
+`!pip -q install pythainlp[full]`
+
+
+## Data preparation
+
+* import basic packages
+
+`import numpy as np`
+
+`import pandas as pd`
+
+`import matplotlib.pyplot as plt`
+
+`%matplotlib inline`
+
+* Read the ticket dataset from a file. We will use the simplest pre-processed data set with only custom name removal.
+
+`df = pd.read_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing-31Jan2021.csv')`
+
+`df.head()`
+
+
+
+
 
 
 # References
