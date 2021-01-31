@@ -207,6 +207,77 @@
 
 ### Create a list of custom names: computer names and employee names.
 
+### Computer names
+
+* Read a list of computer names from a file
+
+`filename = 'dataset/helpdesk-tickets/Computer-Name-Cleaned.csv'`
+
+`with open(filename) as f:`
+
+> `lines = f.read().splitlines()`
+
+`print(lines)`
+
+* Select computer names from the list variable -- the first word is 'Name'. So, it is not included in custom_names.
+
+`custom_names = lines[1:]`
+
+* Check data type of custom_names -- type is a list
+
+`type(custom_names)`
+
+* Show size of custom_names -- number of computer names are 685.
+
+`len(custom_names)`
+
+### Employee names
+
+* Set filename path
+
+`filename = 'dataset/helpdesk-tickets/User-FullName-Ori.csv'`
+
+* Create a regex pattern for non-Thai and non-English characters
+
+`pattern = re.compile(r"[^\u0E00-\u0E7Fa-zA-Z' ]|^'|'$|''")`
+
+* Read data from the file and replace any non-Thai and non-English character with an empty character
+
+`with open(filename) as f:`
+`> lines = [re.sub(pattern, '', line).lower().strip().split() for line in f]`
+
+* Convert 2d list to 1d list
+
+`from itertools import chain`
+
+`flatten_list = list(chain.from_iterable(lines)) #convert 2d list to 1d list`
+
+`print(flatten_list)`
+
+* Check size of the flatten_list -- It should be 18,166 words
+
+len(flatten_list)
+
+### Merge a list of computer names and a list of employee names together.
+
+* Merge two lists together -- the total number of words is 18,850.
+
+`custom_names.extend(flatten_list[1:])`
+
+`len(custom_names)`
+
+* Remove names whose length is less than 2 characters
+
+`custom_names = [x for x in custom_names if len(x)>=2]`
+
+* Remove duplicate names 
+
+`custom_names = set(custom_names)`
+
+* Check the remaining number of custom words -- It should be 8,372 words remaining.
+
+`len(custom_names)`
+
 
 
 
