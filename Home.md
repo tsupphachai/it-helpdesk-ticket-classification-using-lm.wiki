@@ -18,6 +18,6 @@ The dataset is retrieved from IT helpdesk software application in a private comp
 
 The dataset consists of 11,820 rows and 72 columns. Four of 72 columns are related to the pre-processing tasks, which are: 
 * **Title** -- the textual description of IT-related problems sent by IT users to technical support department through emails or filled by technical support personnel from conversation with IT users on the phone.
-* **Agent/Owner** -- a technical support personnel who has been assigned to resolved the IT-related problem.
-* **Queue** -- the general type of service such as pcs-service-desk.
-* **Service Category** -- types of IT-related problems.
+* **Agent/Owner** -- name of a technical support personnel who has been assigned to resolved the IT-related problem.
+* **Queue** -- the general type of service such as pcs-service-desk and Operation.
+* **Service Category** -- pre-defined types of IT-related problems such as Identity-Account Locked, Office 365-Outlook, etc.
