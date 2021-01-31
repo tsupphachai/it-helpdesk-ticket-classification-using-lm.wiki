@@ -14,4 +14,4 @@ The performance of [bags-of-words model with TF*IDF](Bags-of-words-Model-with-TF
 
 ## Dataset
 
-The dataset is retrieved from IT helpdesk software application in a private company. Pre-processing tasks are divided into two categories: (i) [text pre-processing for a bags-of-words model](Text-Pre-Processing-for-a-Bags-of-Words-Model) and (ii) [text pre-processing for language models](Text-Preprocessing-for-Language-Models)
+The dataset is retrieved from IT helpdesk software application in a private company. Pre-processing tasks are divided into two categories: (i) [text pre-processing for a bags-of-words model](Text-Preprocessing-for-a-Bags-of-Words-Model) and (ii) [text pre-processing for language models](Text-Preprocessing-for-Language-Models)
