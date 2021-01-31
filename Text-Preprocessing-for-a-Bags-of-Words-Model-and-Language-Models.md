@@ -358,6 +358,102 @@ len(flatten_list)
 
 ## Define preprocess_text functions
 
+### Instantiate some objects
+
+`porter = PorterStemmer()`
+
+`wn_lemmatizer = WordNetLemmatizer()`
+
+`custom_stop=set([]) # We already remove custom computer names and employee names`
+
+### Define preprocess text without stemming
+
+```
+def preprocess_text_without_stemming(raw_text):
+
+  words = word_tokenize(raw_text.lower(), engine='newmm')
+
+  # Remove Thai, English, and user-defined stopwords
+  meaningful_words = [w for w in words if not w in th_stop and 
+  	not w in en_stop and not w in custom_stop]
+
+  cleaned_word_list = " ".join(filter(None, meaningful_words))
+  return cleaned_word_list
+```
+
+### Define preprocess text with stemming
+
+```
+def preprocess_text_with_stemming(raw_text):
+
+  words = word_tokenize(raw_text.lower(), engine='newmm')
+
+  # Remove Thai, English, and user-defined stopwords
+
+  meaningful_words = [w for w in words if not w in th_stop and 
+  	not w in en_stop and not w in custom_stop]
+
+  stemmed_words = [porter.stem(w) for w in meaningful_words if len(w.strip())>1]
+
+  #lemmatized_words = [wn_lemmatizer.lemmatize(w) for w in meaningful_words]
+
+  #Select either stemming or lemmatizing
+
+  cleaned_word_list = " ".join(filter(None, stemmed_words))
+
+  return cleaned_word_list
+```
+
+### Define preprocess text with stemming and thai synonym
+
+```
+def preprocess_text_with_stemming_and_thai_synonym(raw_text):
+
+  words = word_tokenize(raw_text.lower(), engine='newmm')
+
+  # Remove Thai, English, and user-defined stopwords
+  meaningful_words = [w for w in words if not w in th_stop and 
+  	not w in en_stop and not w in custom_stop]
+
+  stemmed_words = [porter.stem(w) for w in meaningful_words if len(w.strip())>1]
+  #lemmatized_words = [wn_lemmatizer.lemmatize(w) for w in meaningful_words]
+
+  #Find Thai synonymous word
+  syn_words=[]
+
+  for w in stemmed_words:
+      w_syn = wordnet.synsets(w)
+      if (len(w_syn)>0) and (len(w_syn[0].lemma_names('tha'))>0):
+          syn_words.append(w_syn[0].lemma_names('tha')[0])
+      else:
+          if len(w)>0: syn_words.append(w)
+  
+  cleaned_word_list = " ".join(filter(None, syn_words))
+  return cleaned_word_list
+```
+
+## Perform text pre-processing without stemming words and save the result into a file
+
+```
+mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_without_stemming(x))
+mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-without-stemming-31Jan2021.csv', index=False, sep=',', header=True)
+```
+
+## Perform text pre-processing with stemming words and save the result into a file
+
+```
+mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming(x))
+mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-with-stemming-31Jan2021.csv', index=False, sep=',', header=True)
+```
+
+## Perform text pre-processing with stemming words and Thai synonym and save the result into a file
+
+```
+mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming_and_thai_synonym(x))
+mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-with-stemming-and-thai-synonym-31Jan2021.csv', index=False, sep=',', header=True)
+```
+
+
 
 
 
