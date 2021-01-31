@@ -89,11 +89,13 @@
 
 `from sklearn.model_selection import train_test_split`
 
-`train_df, test_df = train_test_split(mydf, test_size=0.35, random_state=2021)`
+`train_df, test_df = train_test_split(mydf, stratify=mydf['labels'], test_size=0.3, random_state=2021)`
+
+`train_df.shape, test_df.shape`
 
 * Divide the train_df set into train and validation
 
-`train, val = train_test_split(train_df, test_size=0.15, random_state=2021)`
+`trn, val = train_test_split(train_df, test_size=0.15, random_state=2021)`
 
 ## Fine-tune the pre-trained Thai language model with a custom dataset (ticket dataset)
 
