@@ -330,7 +330,7 @@ len(flatten_list)
 
 ### Save the pre-processed text at this stage into a file (Stage-01: Pre-processing without removing Thai and English stopwords)
 
-`mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stage01-31Jan2021.csv', index=False, sep=',', header=True)`
+`mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing-31Jan2021.csv', index=False, sep=',', header=True)`
 
 ## Construct all stopwords from Thai stopwords and English stopwords
 
@@ -436,21 +436,21 @@ def preprocess_text_with_stemming_and_thai_synonym(raw_text):
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_without_stemming(x))
-mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-without-stemming-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal-31Jan2021.csv', index=False, sep=',', header=True)
 ```
 
 ## Perform text pre-processing with stemming words and save the result into a file
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming(x))
-mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-with-stemming-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming-31Jan2021.csv', index=False, sep=',', header=True)
 ```
 
 ## Perform text pre-processing with stemming words and Thai synonym and save the result into a file
 
 ```
 mydf['Processed_Title'] = mydf['Custom_Title'].map(lambda x: preprocess_text_with_stemming_and_thai_synonym(x))
-mydf.to_csv('dataset/helpdesk-tickets/it-helpdesk-ticket-pre-processed-stop-removal-with-stemming-and-thai-synonym-31Jan2021.csv', index=False, sep=',', header=True)
+mydf.to_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing+stopword-removal+stemming+thai-synonym-31Jan2021.csv', index=False, sep=',', header=True)
 ```
 
 
