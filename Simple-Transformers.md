@@ -4,21 +4,21 @@
 
 To use Simple Transformers for text classification, perform the following steps.
 
-1. Install transformers and simpletransformers
+**1. Install transformers and simpletransformers**
 
 ```
 !pip install --quiet transformers --upgrade
 !pip install --quiet simpletransformers
 ``` 
 
-2. Obtain a dataset and put into a pandas dataframe. It is recommended that the dataframe should contain two columns: **text** column and **labels** column.
+**2. Obtain a dataset and put into a pandas dataframe. It is recommended that the dataframe should contain two columns: **text** column and **labels** column.**
 ```
 import pandas as pd
 df = pd.read_csv('dataset-file.csv')
 df.columns = ['text', 'labels']
 ```
 
-3. Divide the dataset into 3 parts: train/test/validation
+**3. Divide the dataset into 3 parts: train/test/validation**
 
 ```
 train_ratio=0.6
@@ -29,7 +29,7 @@ df_train_val, df_test = train_test_split(df, stratify=y, test_size=0.2, random_s
 df_train, df_val = train_test_split(df_train_val, stratify=y, test_size=0.25, random_state=2021)#0.25*0.8=0.2
 ```
 
-4. Initialize ClassificationModel
+**4. Initialize ClassificationModel**
 
 ```
 from simpletransformers.classification import ClassificationModel, ClassificationArgs
@@ -75,15 +75,30 @@ model_args = {
 }
 ```
 
-5. Train the model -- In other words, fine-tune the pre-trained model (roberta-base) for text classification.
+* We can change model_type and model_name in the model_args to a pre-trained language model for Thai language. For example, model_type="bert" and model_name="monsoon-nlp/bert-base-thai".
+* To search for other available pre-trained Thai language models, follow the steps below.
+  * Go to https://huggingface.co/
+  * Perform a search using a keyword "thai"
+  * Some existing Thai pre-trained language model (BERT) are:
+    * puri/puri-thai-albert-cased-v115
+    * monsoon-nlp/bert-base-thai
+    * monsoon-nlp/thai-electra
+    * ThaiUWA/gpt-2-jsh-uwa
+    * ThaiUWA/gpt2test
+    * ThaiUWA/py_just_rumor
+  * If a multilingual language model is needed, use the keyword "multi".
+    * bert-based-multilingual-uncased (created by Google)
+* THaiKeras at https://thaikeras.com/ creates and distributes pre-trained Thai-BERT model for free at https://github.com/thaikeras/bert. The model from THaiKeras is also hosted in HuggingFace named, monsoon-nlp/bert-base-thai.
+
+**5. Train the model -- In other words, fine-tune the pre-trained model (roberta-base) for text classification.**
 
 `model.train_model(train_df)`
 
-6. Evaluate the model
+**6. Evaluate the model**
 
 `result, model_outputs, wrong_preds = model.eval_model(valid_df)`
 
-7. Compute the performance metrics, F1-score
+**7. Compute the performance metrics, F1-score**
 ```
 from sklearn.metrics import f1_score
 predictions = []
@@ -92,7 +107,7 @@ for x in model_outputs:
 print('f1 score:', f1_score(valid_df['labels'], predictions))
 ```
 
-8. Make predictions on the test set and compute F1-score
+**8. Make predictions on the test set and compute F1-score**
 
 ```
 test_predictions, raw_outputs = model.predict(test['text'])
