@@ -72,7 +72,7 @@ model_args = {
 }
 ```
 
-5. Train the model
+5. Train the model -- In other words, fine-tune the pre-trained model (roberta-base) for text classification.
 
 `model.train_model(train_df)`
 
