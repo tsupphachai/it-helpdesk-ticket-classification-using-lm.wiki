@@ -1,5 +1,15 @@
 # Environmental Setup
 
+* Install pythainlp -- Need to restart the runtime. Therefore, it should be the first to be installed.
+
+`!pip install --quiet pythainlp[full]`
+
+* Check the current version of PythaiNLP -- It should be 2.2.6.
+
+`import pythainlp`
+
+`print(pythainlp.__version__)`
+
 * Mount Google Drive
 
 `from google.colab import drive`
@@ -26,7 +36,7 @@
 
 `import torch`
 
-`torch.is_available()`
+`torch.cuda.is_available()`
 
 * Install fastai2
 
@@ -37,6 +47,8 @@
 `import fastai`
 
 `print(fastai.__version__)`
+
+
 
 # References:
 * something
