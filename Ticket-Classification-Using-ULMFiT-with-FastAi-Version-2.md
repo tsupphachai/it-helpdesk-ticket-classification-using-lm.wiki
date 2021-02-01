@@ -1,3 +1,9 @@
+# Introduction
+
+## Dataloaders in Fastai 2
+
+
+
 # Environmental Setup
 
 * Install pythainlp -- Need to restart the runtime. Therefore, it should be the first to be installed.
@@ -56,3 +62,4 @@
 
 ## Blogs
 * Introduction to NLP using Fastai (https://harish3110.github.io/through-tinted-lenses/natural%20language%20processing/sentiment%20analysis/2020/06/27/Introduction-to-NLP-using-Fastai.html)
+* Advanced dataloaders with fastai2 (https://towardsdatascience.com/advanced-dataloaders-with-fastai2-ecea62a7d97e)
