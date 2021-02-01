@@ -6,4 +6,4 @@
 
 ## Blogs
 
-* Text data (https://docs.fast.ai/text.data.html)
+* Tutorials (https://docs.fast.ai/tutorial.html)
