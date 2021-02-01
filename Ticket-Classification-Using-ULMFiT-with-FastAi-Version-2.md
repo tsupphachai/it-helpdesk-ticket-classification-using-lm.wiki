@@ -1,8 +1,10 @@
 # Introduction
 
-## Dataloaders in Fastai 2
+## Dataloaders in Fastai V2
 
+Fastai2 approach creates dataloaders beyond the usual input-target pairs.
 
+Fastai2 high-level API consists of two main components: **(i) DataBlock** and **(ii) Learner**.
 
 # Environmental Setup
 
