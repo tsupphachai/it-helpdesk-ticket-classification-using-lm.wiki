@@ -99,7 +99,7 @@ test_predictions, raw_outputs = model.predict(test['text'])
 
 ## Research articles
 
-* something
+* N/A
 
 ## Blogs
 
