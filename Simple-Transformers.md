@@ -38,7 +38,7 @@ model_args = ClassificationArgs(num_train_epochs=1, overwrite_output_dir=True, m
 model = ClassificationModel(
   model_type='roberta', 
   model_name='roberta-base', 
-  use_cuda=True, 
+  use_cuda=torch.cuda.is_available(), 
   num_labels=num_labels, 
   args=model_args)
 ```
