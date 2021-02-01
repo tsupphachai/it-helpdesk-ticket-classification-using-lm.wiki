@@ -4,7 +4,7 @@
 
 To use Simple Transformers for text classification, perform the following steps.
 
-**1. Install transformers and simpletransformers**
+1. Install transformers and simpletransformers**
 
 ```
 !pip install --quiet transformers --upgrade
