@@ -21,9 +21,12 @@ df.columns = ['text', 'labels']
 3. Divide the dataset into 3 parts: train/test/validation
 
 ```
+train_ratio=0.6
+validation_ratio=0.2
+test_ratio=0.2
 from sklearn.model_selection import train_test_split
-df_train, df_test_val = train_test_split(df, test_size=0.6)
-df_test, df_val = train_test_split(df_test_val, stratify=y, test_size=0.5)
+df_train_val, df_test = train_test_split(df, stratify=y, test_size=0.2, random_state=2021)
+df_train, df_val = train_test_split(df_train_val, stratify=y, test_size=0.25, random_state=2021)#0.25*0.8=0.2
 ```
 
 4. Initialize ClassificationModel
