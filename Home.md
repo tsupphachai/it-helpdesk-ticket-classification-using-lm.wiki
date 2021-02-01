@@ -9,7 +9,7 @@ The performance of [Ticket classification using Bags-of-Words (BOW) model with T
 * [Transformers in NLP](Transformers-in-NLP)
 * [Simple Transformers](Simple-Transformers)
 * HuggingFace
-* FastAI
+* FastAi2
 
 
 ## Dataset
