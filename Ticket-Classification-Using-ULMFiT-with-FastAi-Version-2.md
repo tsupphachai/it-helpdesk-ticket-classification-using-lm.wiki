@@ -18,6 +18,16 @@
 
 `Runtime -> Change runtime type -> GPU`
 
+* Check the GPU performance assigned by Google Colab using Nvidia System Management Interface
+
+`!nvidia-smi`
+
+* Check if torch is available -- The output should be True.
+
+`import torch`
+
+`torch.is_available()`
+
 * Install fastai2
 
 `!pip --quiet install fastai --upgrade`
