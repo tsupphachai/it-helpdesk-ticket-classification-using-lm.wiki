@@ -51,4 +51,8 @@
 
 
 # References:
-* something
+
+## Research articles
+
+## Blogs
+* Introduction to NLP using Fastai (https://harish3110.github.io/through-tinted-lenses/natural%20language%20processing/sentiment%20analysis/2020/06/27/Introduction-to-NLP-using-Fastai.html)
