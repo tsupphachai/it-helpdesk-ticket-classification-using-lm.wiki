@@ -26,6 +26,74 @@ df_train, df_test_val = train_test_split(df, test_size=0.6)
 df_test, df_val = train_test_split(df_test_val, stratify=y, test_size=0.5)
 ```
 
+4. Initialize ClassificationModel
+
+```
+from simpletransformers.classification import ClassificationModel, ClassificationArgs
+
+num_labels = df['labels'].nunique()
+model_args = ClassificationArgs(num_train_epochs=1, overwrite_output_dir=True, manual_seed=42)
+model = ClassificationModel(
+  model_type='roberta', 
+  model_name='roberta-base', 
+  use_cuda=True, 
+  num_labels=num_labels, 
+  args=model_args)
+```
+
+* Note that Transformers model arguments can be defined by a dictionary as shown below or using assignment operator as used above. However, when using ClassificationArgs, we need to import it first.
+
+```
+model_args = {
+   'model_type':  'roberta',
+   'model_name': 'roberta-base',
+   'output_dir': 'outputs/',
+   'cache_dir': 'cache/',
+   'fp16': True,
+   'fp16_opt_level': 'O1',
+   'max_seq_length': 128,
+   'train_batch_size': 8,
+   'eval_batch_size': 8,
+   'gradient_accumulation_steps': 1,
+   'num_train_epochs': 1,
+   'weight_decay': 0,
+   'learning_rate': 4e-5,
+   'adam_epsilon': 1e-8,
+   'warmup_ratio': 0.06,
+   'warmup_steps': 0,
+   'max_grad_norm': 1.0,
+   'logging_steps': 50,
+   'evaluate_during_training': False,
+   'save_steps': 2000,
+   'eval_all_checkpoints': True,
+   'use_tensorboard': True,
+   'overwrite_output_dir': False,
+   'reprocess_input_data': False,
+}
+```
+
+5. Train the model
+
+`model.train_model(train_df)`
+
+6. Evaluate the model
+
+`result, model_outputs, wrong_preds = model.eval_model(valid_df)`
+
+7. Compute the performance metrics, F1-score
+```
+from sklearn.metrics import f1_score
+predictions = []
+for x in model_outputs:
+    predictions.append(np.argmax(x))
+print('f1 score:', f1_score(valid_df['labels'], predictions))
+```
+
+8. Make predictions on the test set and compute F1-score
+
+```
+test_predictions, raw_outputs = model.predict(test['text'])
+```
 
 # References:
 
@@ -37,4 +105,7 @@ df_test, df_val = train_test_split(df_test_val, stratify=y, test_size=0.5)
 
 * Simple Transformers — Introducing The Easiest Way To Use BERT, RoBERTa, XLNet, and XLM (https://towardsdatascience.com/simple-transformers-introducing-the-easiest-bert-roberta-xlnet-and-xlm-library-58bf8c59b2a3)
 * Simple Transformers on Github (https://github.com/ThilinaRajapakse/simpletransformers)
+* Text Classification with Simple Transformers (https://medium.com/towards-artificial-intelligence/text-classification-with-simple-transformers-a29d13358135)
+* SimpleTransformers: Transformers Made Easy (https://wandb.ai/wandb/gallery/reports/SimpleTransformers-Transformers-Made-Easy--VmlldzoyNDQzNTg)
+* Using Simple Transformers for Classification Specifics (https://simpletransformers.ai/docs/classification-specifics/#sub-tasks-falling-under-text-classification)
 * How to use train_test_split in a variety of ways (https://stackoverflow.com/questions/24147278/how-do-i-create-test-and-train-samples-from-one-dataframe-with-pandas)
