@@ -18,7 +18,15 @@
 
 `Runtime -> Change runtime type -> GPU`
 
+* Install fastai2
 
+`!pip --quiet install fastai --upgrade`
+
+* check the version of fastai. The latest version is 2.2.5
+
+`import fastai`
+
+`print(fastai.__version__)`
 
 # References:
 * something
