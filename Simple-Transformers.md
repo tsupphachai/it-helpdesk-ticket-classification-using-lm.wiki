@@ -6,8 +6,19 @@ To use Simple Transformers for text classification, perform the following steps.
 
 1. Install transformers and simpletransformers
 
-!pip install --quiet transformers
-!pip install --quiet simpletransformers 
+`!pip install --quiet transformers`
+
+`!pip install --quiet simpletransformers` 
+
+2. Obtain a dataset and put into a pandas dataframe. It is recommended that the dataframe should contain two columns: **text** column and **labels** column.
+
+`import pandas as pd`
+
+`df = pd.read_csv('dataset-file.csv')`
+
+`df.columns = ['text', 'labels']`
+
+
 
 
 # References:
