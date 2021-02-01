@@ -93,9 +93,13 @@ model_args = {
 
 `model.train_model(train_df)`
 
+or
+
+`model.train_model(train_df, show_running_loss=True, eval_df=df_val, acc=sklearn.metrics.accuracy_score)`
+
 **6. Evaluate the model**
 
-`result, model_outputs, wrong_preds = model.eval_model(valid_df)`
+`result, model_outputs, wrong_preds = model.eval_model(df_val)`
 
 **7. Compute the performance metrics, F1-score**
 ```
@@ -103,7 +107,7 @@ from sklearn.metrics import f1_score
 predictions = []
 for x in model_outputs:
     predictions.append(np.argmax(x))
-print('f1 score:', f1_score(valid_df['labels'], predictions))
+print('f1 score:', f1_score(df_val['labels'], predictions))
 ```
 
 **8. Make predictions on the test set and compute F1-score**
