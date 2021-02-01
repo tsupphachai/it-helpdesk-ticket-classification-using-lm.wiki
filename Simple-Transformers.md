@@ -11,19 +11,18 @@ To use Simple Transformers for text classification, perform the following steps.
 !pip install --quiet simpletransformers
 ``` 
 
-**2. Obtain a dataset and put into a pandas dataframe. It is recommended that the dataframe should contain two columns: **text** column and **labels** column.**
+**2. Obtain a dataset and put into a pandas dataframe. It is recommended that the dataframe must contain two columns named 'text' and 'labels'
 ```
 import pandas as pd
 df = pd.read_csv('dataset-file.csv')
+#rename columns
 df.columns = ['text', 'labels']
 ```
 
 **3. Divide the dataset into 3 parts: train/test/validation**
 
 ```
-train_ratio=0.6
-validation_ratio=0.2
-test_ratio=0.2
+#train_ratio=0.6, validation_ratio=0.2, test_ratio=0.2
 from sklearn.model_selection import train_test_split
 df_train_val, df_test = train_test_split(df, stratify=y, test_size=0.2, random_state=2021)
 df_train, df_val = train_test_split(df_train_val, stratify=y, test_size=0.25, random_state=2021)#0.25*0.8=0.2
