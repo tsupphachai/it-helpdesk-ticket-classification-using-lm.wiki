@@ -14,16 +14,21 @@
 
 * Install pythainlp -- May need to restart runtime. So, it should be installed first.
 
-`!pip -q install pythainlp[full]`
+```
+!pip -q install pythainlp[full]
+```
 
 * Install transformers
 
-`!pip -quiet install transformers --upgrade`
+```
+!pip -quiet install transformers --upgrade
+```
 
 * Install simple transformers
 
-`!pip -q install simpletransformers`
-
+```
+!pip -q install simpletransformers
+```
 
 * Mount Google Drive
 ```
@@ -41,11 +46,15 @@ os.getcwd()
 
 * Change runtime type in Google Colab notebook to GPU
 
-`Runtime -> Change runtime type --> GPU`
+```
+Runtime -> Change runtime type --> GPU
+```
 
 * Check GPU utilization for Nvidia board using Nvidia System Management Interface (nvidia-smi)
 
-`!nvidia-smi`
+```
+!nvidia-smi
+```
 
 * Check whether torch is available -- The output should be **True**.
 
@@ -74,11 +83,15 @@ df.head()
 
 * Select only 'Processed_Title' and 'Target' columns
 
-`mydf = df[df['Processed_Title', 'Target']].copy()`
+```
+mydf = df[df['Processed_Title', 'Target']].copy()
+```
 
 * Rename the dataset columns to 'text' and 'labels' to follow BERT format
 
-`mydf.rename(columns={'Processed_Title':'text', 'Target':'labels'}, inplace=True)`
+```
+mydf.rename(columns={'Processed_Title':'text', 'Target':'labels'}, inplace=True)
+```
 
 * Find number of labels
 
@@ -97,20 +110,25 @@ train_val_df.shape, test_df.shape
 
 * Divide the train_val_df set into train_df and val_df
 
+```
 train_df, val_df = train_test_split(train_val_df, stratify=mydf['labels'], test_size=0.25, random_state=2021)
 train_df.shape, val_df.shape
+```
 
 ## Fine-tune the pre-trained Thai language model with a custom dataset (ticket dataset)
 
 * Set a pre-trained Thai language model
 
-`pretrained-model = "monsoon-nlp/bert-base-thai" #@param['monsoon-nlp/bert-base-thai', 'bert-base-multilingual-uncased', 'Geotrend/bert-base-th-cased']`
+```
+pretrained-model = "monsoon-nlp/bert-base-thai" #@param['monsoon-nlp/bert-base-thai', 'bert-base-multilingual-uncased', 'Geotrend/bert-base-th-cased']
+```
 
 * Import classification package from simpletransformers
 
-`from simpletransformers.classification import ClassificationModel, ClassificationArgs`
-
-`import sklearn`
+```
+from simpletransformers.classification import ClassificationModel, ClassificationArgs
+import sklearn
+```
 
 * Set model arguments
 
