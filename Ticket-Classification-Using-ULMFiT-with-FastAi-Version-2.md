@@ -1,5 +1,12 @@
 # Introduction
 
+## Using ULMFiT FastAi2 for Text Classification can be divided into the following steps.
+1. Load a pre-trained language model.
+2. Load the dataset and divide it into training, test, and validation sets.
+2. Fine-tune the pre-trained language model with a custom training dataset (without labels).
+3. Fine-tune the classification model with a custom training set and validation set (with labels).
+4. Apply the fine-tuned classification model to the test set.
+
 ## Dataloaders in Fastai V2
 
 Fastai2 approach creates dataloaders beyond the usual input-target pairs.
