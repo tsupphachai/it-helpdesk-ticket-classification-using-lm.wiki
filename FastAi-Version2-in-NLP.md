@@ -90,10 +90,12 @@ df_train.head()
 ```
 
 9. Create a dataloader for fine-tuning a pre-trained language model -- Observe **is_lm=True **parameter.
+
 ```
 dls_lm = TextDataLoaders.from_df(df_train, text_col='OriginalTweet', is_lm=True)
 dls_lm.show_batches(max_n=3)
 ```
+
 10. Create a dataloader for fine-tuning a classification model -- Observe that there is not **is_lm=True** parameter, but there is **label_col** parameter.
 ```
 dls_clas = TextDataLoaders.from_df(df_train, text_col='OriginalTweet', labe_col='Sentiment')
