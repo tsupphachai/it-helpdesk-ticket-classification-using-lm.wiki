@@ -6,6 +6,20 @@ Existing methods for cross-lingual NLP tasks are;
 * Parallel data across languages which is a corpus of documents with exactly the same content, but written in different languages.
 * A shared vocabulary that is common across multiple languages
 
+**A zero-shot transfer capability** in multilingual BERT -- given only labels in **high-resource** language such as English, a transfer learning to another (**low-resource**) language can be achieved without any training data in that language.
+  * A disadvantage of the zero-shot transfer approach is that if the target language is very different from the source language, it may perform poorly.
+
+MultiFiT approach differs from the current mainstream NLP models.
+* It is NOT built on BERT.
+* It leverages a more efficient variant of an LSTM architecture.
+* It emphasize having nimble monolingual models versus a monolithic cross-lingual model.
+
+MultiFiT extends ULMFiT in the following ways.
+* It utilizes **subword tokenization (SentencePiece)** rather than words -- **SentencePiece** subword tokenization in FastAi text package.
+* It employs **Quasi-Recurrent Neural Network (QRNN)** instead of AWD-LSTM used in ULMFit. QRNN is a balance between CNN and LSTM.
+* It uses a **cosine variant of the one-cycle policy** rather than a slanted-triangular learning rate schedule and gradual freezing used in ULMFiT. Both are available in FastAi.
+* It uses **label smoothing** that transforms one-hot labels to a smoother distribution.
+
 
 # References
 
