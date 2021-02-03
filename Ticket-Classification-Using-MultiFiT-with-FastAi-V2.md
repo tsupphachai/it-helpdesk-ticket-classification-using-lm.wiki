@@ -20,6 +20,11 @@ MultiFiT extends ULMFiT in the following ways.
 * It uses a **cosine variant of the one-cycle policy** rather than a slanted-triangular learning rate schedule and gradual freezing used in ULMFiT. Both are available in FastAi.
 * It uses **label smoothing** that transforms one-hot labels to a smoother distribution.
 
+**Text classification procedure based on ULMFiT/MultiFiT**
+1. Create/download a pre-trained language model of a high-resource language such as English.
+2. Fine-tune the pre-trained language model with a custom dataset (training+testing without labels) based on a zero-shot transfer.
+3. Fine-tune a classification model with the training dataset
+4. Evaluate the classification model on the test dataset.
 
 # References
 
@@ -29,4 +34,5 @@ MultiFiT extends ULMFiT in the following ways.
 ## Blogs
 
 * Efficient multi-lingual language model fine-tuning (https://nlp.fast.ai/classification/2019/09/10/multifit.html)
+* https://github.com/n-waves/multifit
 
