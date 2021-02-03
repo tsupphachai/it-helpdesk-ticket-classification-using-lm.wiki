@@ -53,4 +53,8 @@ In addition, some text pre-processing tasks are performed during the above steps
 * MultiFiT on Github (https://github.com/n-waves/multifit)
 * Censoring toxic comments using fastai v2 with a multi-label text classifier (https://towardsdatascience.com/censoring-toxic-comments-using-fastai-v2-with-a-multi-label-text-classifier-12688157d0e6)
 * Khmer Language Model Using ULMFiT (https://medium.com/@phylypo/khmer-language-model-using-ulmfit-b0f8ca4e15be)
+* Tutorial on Text Classification (NLP) using ULMFiT and fastai Library in Python (https://www.analyticsvidhya.com/blog/2018/11/tutorial-text-classification-ulmfit-fastai-library/)
+
+## Youtube videos
+* ULMFit for non-English Languages (NLP Video 10) (https://www.youtube.com/watch?v=MDX_x6rKXAs&list=PLtmWHNX-gukKocXQOkQjuVxglSDYWsSh9&index=10)
 
