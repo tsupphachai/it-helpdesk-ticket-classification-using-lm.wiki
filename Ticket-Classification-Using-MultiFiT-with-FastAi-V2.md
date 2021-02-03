@@ -29,10 +29,11 @@ MultiFiT extends ULMFiT in the following ways.
 # References
 
 ## Research articles
-
+* Julian Martin Eisenschlos, Sebastian Ruder, Piotr Czapla, Marcin Kardas, Sylvain Gugger, Jeremy Howard, "**_MultiFiT: Efficient Multi-lingual Language Model Fine-tuning_**," (https://arxiv.org/abs/1909.04761)
 
 ## Blogs
 
 * Efficient multi-lingual language model fine-tuning (https://nlp.fast.ai/classification/2019/09/10/multifit.html)
-* https://github.com/n-waves/multifit
+* MultiFiT on Github (https://github.com/n-waves/multifit)
+* Censoring toxic comments using fastai v2 with a multi-label text classifier (https://towardsdatascience.com/censoring-toxic-comments-using-fastai-v2-with-a-multi-label-text-classifier-12688157d0e6)
 
