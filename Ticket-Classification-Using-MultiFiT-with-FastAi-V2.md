@@ -58,4 +58,5 @@ In addition, some text pre-processing tasks are performed during the above steps
 ## Youtube videos
 * ULMFit for non-English Languages (NLP Video 10) (https://www.youtube.com/watch?v=MDX_x6rKXAs&list=PLtmWHNX-gukKocXQOkQjuVxglSDYWsSh9&index=10)
 * A walk with fastai2 - Text - Lesson 1 (https://www.youtube.com/watch?v=hfcqvWmQ1Jw)
+* An overview of fastai2 (https://www.youtube.com/watch?v=bHVqO5YyNbU)
 
