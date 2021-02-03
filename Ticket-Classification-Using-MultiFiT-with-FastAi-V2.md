@@ -16,7 +16,7 @@ MultiFiT approach differs from the current mainstream NLP models.
 
 MultiFiT extends ULMFiT in the following ways.
 * It utilizes **subword tokenization (SentencePiece)** rather than words -- **SentencePiece** subword tokenization in FastAi text package.
-* It employs **Quasi-Recurrent Neural Network (QRNN)** instead of AWD-LSTM used in ULMFit. QRNN is a balance between CNN and LSTM.
+* It employs **Quasi-Recurrent Neural Network (QRNN)** instead of (Average-Stochastic Gradient Descent (SGD) Weight-Dropped LSTM) **AWD-LSTM** used in ULMFit. QRNN is a balance between CNN and LSTM.
 * It uses a **cosine variant of the one-cycle policy** rather than a slanted-triangular learning rate schedule and gradual freezing used in ULMFiT. Both are available in FastAi.
 * It uses **label smoothing** that transforms one-hot labels to a smoother distribution.
 
@@ -52,4 +52,5 @@ In addition, some text pre-processing tasks are performed during the above steps
 * Efficient multi-lingual language model fine-tuning (https://nlp.fast.ai/classification/2019/09/10/multifit.html)
 * MultiFiT on Github (https://github.com/n-waves/multifit)
 * Censoring toxic comments using fastai v2 with a multi-label text classifier (https://towardsdatascience.com/censoring-toxic-comments-using-fastai-v2-with-a-multi-label-text-classifier-12688157d0e6)
+* Khmer Language Model Using ULMFiT (https://medium.com/@phylypo/khmer-language-model-using-ulmfit-b0f8ca4e15be)
 
