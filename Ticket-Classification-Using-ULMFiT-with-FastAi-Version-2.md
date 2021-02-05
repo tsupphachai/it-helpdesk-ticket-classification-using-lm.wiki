@@ -89,10 +89,110 @@ df['text'] = df['Title'].apply(lambda x: ' '.join(THAI2FIT_TOKENIZER.word_tokeni
 * Map textual target class labels into numerical labels and put the result in 'labels' column
 
 ```
-#Map Target values to numbers.
 scale_mapper = {'Identity':0, 'Computers':1, 'Applications':2, 'Office 365':3, 'Printer/MFD':4, 'Network':5, 'OutOfScope':6}
 df['labels'] = df['Target'].replace(scale_mapper)
 ```
+
+* Recheck the mapped results
+```
+df[['text', 'labels']].head()
+```
+
+* Split the target dataset into train and test with the 80:20 ratio -- The result should be ((9253, 6), (2314, 6)).
+
+```
+from sklearn.model_selection import train_test_split
+
+df_train, df_test = train_test_split(df, stratify=df['labels'], test_size=0.2, random_state=2021)
+df_train.shape, df_test.shape
+```
+
+* Find the number of labels -- The result should be 7.
+```
+num_labels = df['labels'].nunique()
+print(num_labels)
+```
+
+# Beging ULMFiT procedure
+
+
+## Load a pre-trained language model
+
+* Import and download related packages
+```
+from fastai.basics import *
+from fastai.text.all import *
+
+#This import statement will download wiki-lm_lstm corpus and wiki_itos-lstm corpus
+from pythainlp.ulmfit import *
+```
+
+* Define a text dataloader for a language model learner
+
+```
+#dls_lm = TextDataLoaders.from_df(df, text_col='text', is_lm=True)
+dls_lm = TextDataLoaders.from_df(df, text_col='text', is_lm=True, vocab=thwiki_vocab)
+```
+
+* Show the number of words in the text data loader -- 2056
+```
+len(dls_lm.vocab)
+```
+
+* Display top 5 rows in the text dataloader
+```
+dls_lm.show_batch(max_n=5)
+```
+
+* Define a language model learner with the text dataloader of the target dataset.
+```
+#https://docs.fast.ai/text.learner.html#language_model_learner
+config = dict(emb_sz=400, n_hid=1550, n_layers=4, pad_token=1, tie_weights=True, out_bias=True,
+             output_p=0.25, hidden_p=0.1, input_p=0.2, embed_p=0.02, weight_p=0.15)
+
+trn_args = dict(drop_mult=0.3, alpha=2, beta=1)#remove 'clip=0.12' parameter from this line
+
+learn = language_model_learner(dls_lm, AWD_LSTM, config=config, pretrained=False, **trn_args, metrics=[accuracy, Perplexity()]).to_fp16()
+```
+
+* Load Thai Wikipedia pre-trained model
+```
+learn.load_pretrained(THWIKI_LSTM['wgts_fname'], THWIKI_LSTM['itos_fname'])
+```
+
+## Fine-tune the pre-trainned language model with the whole target dataset (train+test)
+
+* Plot the learning rate and loss -- SuggestedLRs(lr_min=0.15848932266235352, lr_steep=0.05754399299621582)
+```
+learn.lr_find()
+```
+
+* Fine-tune the pre-trained language model for 1 epoch at the learning rate = 2e-2
+```
+learn.fine_tune(1, 2e-2)
+```
+
+* Unfreeze all layers in AWD_LSTM architecture and apply one-cycle to fine-tune the pre-trained language model for 4 epoch at the learning rate = 1e-3
+```
+learn.unfreeze()
+learn.fit_one_cycle(4, 1e-3)
+```
+
+* Save the encoder to be used in a downstream task such as classification
+```
+learn.save_encoder('finetuned_language_model_encoder')
+```
+
+## Create a classification model
+
+
+## Fine-tune the classification model with the target training dataset.
+
+
+## Perform classifications on the target test set.
+
+
+## Print the performance
 
 
 # References:
