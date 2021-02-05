@@ -113,7 +113,7 @@ num_labels = df['labels'].nunique()
 print(num_labels)
 ```
 
-# Beging ULMFiT procedure
+# Begining ULMFiT procedure
 
 
 ## Load a pre-trained language model
@@ -185,8 +185,53 @@ learn.save_encoder('finetuned_language_model_encoder')
 
 ## Create a classification model
 
+* Define a text dataloader for fine-tuning a classification model
+```
+#https://docs.fast.ai/text.learner.html#text_classifier_learner
+dls_clf = TextDataLoaders.from_df(df_train, text_col='text', label_col='labels')
+#dls_clf = TextDataLoaders.from_df(df_train, text_col='text', label_col='labels', vocab=thwiki_vocab)
+```
 
-## Fine-tune the classification model with the target training dataset.
+* Define a classification model learner
+```
+learn_clf = text_classifier_learner(dls_clf, AWD_LSTM, drop_mult=0.5, metrics=accuracy_multi).to_fp16()
+```
+
+* Load the encoder from the previous step
+```
+learn_clf = learn_clf.load_encoder("finetuned_language_model_encoder")
+```
+
+* Show the classification model architecture
+```
+learn_clf.model
+```
+
+## Fine-tune the classification model with the target training dataset -- with gradual unfreezing and slanted...
+
+* Fine-tune the classification model with 1 epoch
+```
+learn_clf.fit_one_cycle(1, 1e-2)
+```
+
+* Unfreeze the last 2 layers and fine-tune.
+```
+#Applying gradual unfreezing of one layer after another
+learn.freeze_to(-2)
+learn.fit_one_cycle(1, slice(1e-3/(2.6**4), 1e-2))
+```
+
+* Unfreeze the last 3 layers and fine tune.
+```
+learn.freeze_to(-3)
+learn.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
+```
+
+* Unfreeze all layers and fine tune.
+```
+learn.unfreeze()
+learn.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
+```
 
 
 ## Perform classifications on the target test set.
