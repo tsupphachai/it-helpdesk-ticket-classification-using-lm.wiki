@@ -233,6 +233,11 @@ learn_clf.unfreeze()
 learn_clf.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
 ```
 
+* Save the fine-tuned classification model
+```
+learn_clf.save('finetuned_classification_model')
+```
+
 
 ## Perform classifications on the target test set.
 
