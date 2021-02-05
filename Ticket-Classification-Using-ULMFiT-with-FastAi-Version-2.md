@@ -217,20 +217,20 @@ learn_clf.fit_one_cycle(1, 1e-2)
 * Unfreeze the last 2 layers and fine-tune.
 ```
 #Applying gradual unfreezing of one layer after another
-learn.freeze_to(-2)
-learn.fit_one_cycle(1, slice(1e-3/(2.6**4), 1e-2))
+learn_clf.freeze_to(-2)
+learn_clf.fit_one_cycle(1, slice(1e-3/(2.6**4), 1e-2))
 ```
 
 * Unfreeze the last 3 layers and fine tune.
 ```
-learn.freeze_to(-3)
-learn.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
+learn_clf.freeze_to(-3)
+learn_clf.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
 ```
 
 * Unfreeze all layers and fine tune.
 ```
-learn.unfreeze()
-learn.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
+learn_clf.unfreeze()
+learn_clf.fit_one_cycle(2, slice(1e-3/(2.6**4), 3e-3))
 ```
 
 
