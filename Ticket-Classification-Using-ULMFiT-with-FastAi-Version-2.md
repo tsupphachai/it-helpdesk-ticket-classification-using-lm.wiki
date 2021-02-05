@@ -252,3 +252,4 @@ learn_clf.save('finetuned_classification_model')
 ## Blogs
 * Introduction to NLP using Fastai (https://harish3110.github.io/through-tinted-lenses/natural%20language%20processing/sentiment%20analysis/2020/06/27/Introduction-to-NLP-using-Fastai.html)
 * Advanced dataloaders with fastai2 (https://towardsdatascience.com/advanced-dataloaders-with-fastai2-ecea62a7d97e)
+* Sentiment Classification วิเคราะห์รีวิวหนัง IMDB แง่บวก แง่ลบ ด้วย AWD_LSTM Deep Neural Network เทรนแบบ ULMFiT Transfer Learning – NLP ep.8 (https://www.bualabs.com/archives/3087/sentiment-classification-deep-learning-imdb-movie-reviews-positive-negative-deep-neural-network-awd-lstm-ulmfit-nlp-ep-8/)
