@@ -152,35 +152,35 @@ config = dict(emb_sz=400, n_hid=1550, n_layers=4, pad_token=1, tie_weights=True,
 
 trn_args = dict(drop_mult=0.3, alpha=2, beta=1)#remove 'clip=0.12' parameter from this line
 
-learn = language_model_learner(dls_lm, AWD_LSTM, config=config, pretrained=False, **trn_args, metrics=[accuracy, Perplexity()]).to_fp16()
+learn_lm = language_model_learner(dls_lm, AWD_LSTM, config=config, pretrained=False, **trn_args, metrics=[accuracy, Perplexity()]).to_fp16()
 ```
 
 * Load Thai Wikipedia pre-trained model
 ```
-learn.load_pretrained(THWIKI_LSTM['wgts_fname'], THWIKI_LSTM['itos_fname'])
+learn_lm.load_pretrained(THWIKI_LSTM['wgts_fname'], THWIKI_LSTM['itos_fname'])
 ```
 
 ## Fine-tune the pre-trainned language model with the whole target dataset (train+test)
 
 * Plot the learning rate and loss -- SuggestedLRs(lr_min=0.15848932266235352, lr_steep=0.05754399299621582)
 ```
-learn.lr_find()
+learn_lm.lr_find()
 ```
 
 * Fine-tune the pre-trained language model for 1 epoch at the learning rate = 2e-2
 ```
-learn.fine_tune(1, 2e-2)
+learn_lm.fine_tune(1, 2e-2)
 ```
 
 * Unfreeze all layers in AWD_LSTM architecture and apply one-cycle to fine-tune the pre-trained language model for 4 epoch at the learning rate = 1e-3
 ```
-learn.unfreeze()
-learn.fit_one_cycle(4, 1e-3)
+learn_lm.unfreeze()
+learn_lm.fit_one_cycle(4, 1e-3)
 ```
 
 * Save the encoder to be used in a downstream task such as classification
 ```
-learn.save_encoder('finetuned_language_model_encoder')
+learn_lm.save_encoder('finetuned_language_model_encoder')
 ```
 
 ## Create a classification model
