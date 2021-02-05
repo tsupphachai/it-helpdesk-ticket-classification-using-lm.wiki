@@ -57,12 +57,42 @@ Fastai2 high-level API consists of two main components: **(i) DataBlock** and **
 
 `!pip --quiet install fastai --upgrade`
 
-* check the version of fastai. The latest version is 2.2.5
+* Check the version of fastai. The latest version is 2.2.5
 
 `import fastai`
 
 `print(fastai.__version__)`
 
+# Prepare a target dataset
+
+* Import basic packags
+```
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+%matplotlib inline
+```
+
+* Read the target dataset from a file.
+```
+df = pd.read_csv('dataset/helpdesk-tickets/ticket-preprocessing+name-cleansing-31Jan2021.csv')
+df.head()
+```
+
+* Tokenize each textual ticket in the target dataset using Thai2Fit tokenizer and put the result in 'text' column
+
+```
+from pythainlp.tokenize import THAI2FIT_TOKENIZER
+df['text'] = df['Title'].apply(lambda x: ' '.join(THAI2FIT_TOKENIZER.word_tokenize(x)))
+```
+
+* Map textual target class labels into numerical labels and put the result in 'labels' column
+
+```
+#Map Target values to numbers.
+scale_mapper = {'Identity':0, 'Computers':1, 'Applications':2, 'Office 365':3, 'Printer/MFD':4, 'Network':5, 'OutOfScope':6}
+df['labels'] = df['Target'].replace(scale_mapper)
+```
 
 
 # References:
